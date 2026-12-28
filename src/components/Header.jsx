@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
-
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowUpRight, Phone } from 'lucide-react';
 import { NAV } from '../data/navigation';
 import { waLinkProps, waUrl } from '../utils/whatsapp';
@@ -47,17 +46,17 @@ export default function Header() {
 				style={{ margin: '0 auto' }}
 			>
 				{/* Logo */}
-				<NavLink
+				<Link
 					to='/'
-					onClick={() => setOpen(false)}
-					className='shrink-0 bg-white rounded-full pl-1 pr-2'
+					className='inline-flex h-[55px] items-center rounded-full bg-white pl-1 pr-2'
+					style={{ backgroundColor: '#ffff !important' }}
 				>
 					<img
 						src='/logo/logo2.png'
 						alt='Yuvraj Advertising & Flex Printing'
-						className='h-auto w-[145px] object-contain sm:w-[170px] rounded'
+						className='block w-[180px] object-contain'
 					/>
-				</NavLink>
+				</Link>
 
 				{/* Desktop Navigation */}
 				<nav className='hidden items-center gap-8 lg:flex'>

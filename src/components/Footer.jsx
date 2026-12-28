@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import {
 	ArrowUpRight,
 	MapPin,
@@ -29,12 +29,13 @@ export default function Footer() {
 					<div>
 						<Link
 							to='/'
-							className='inline-block bg-white h-[60px] rounded-full pr-2'
+							className='inline-flex h-[60px] items-center rounded-full bg-white px-3'
+							style={{ backgroundColor: '#ffff !important' }}
 						>
 							<img
 								src='/logo/logo2.png'
 								alt='Yuvraj Advertising & Flex Printing'
-								className='mb-6 w-[180px] object-contain'
+								className='block w-[180px] object-contain'
 							/>
 						</Link>
 
@@ -61,18 +62,25 @@ export default function Footer() {
 						<ul className='space-y-4'>
 							{NAV.map(([label, href]) => (
 								<li key={href}>
-									<Link
+									<NavLink
 										to={href}
-										className='group inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-orange-500'
+										end={href === '/'}
+										className={({ isActive }) =>
+											`group inline-flex items-center gap-2 text-sm transition-colors ${
+												isActive
+													? 'font-semibold text-orange-500'
+													: 'text-neutral-400 hover:text-orange-500'
+											}`
+										}
 									>
-										<span className='h-1 w-1 rounded-full bg-orange-500 opacity-0 transition-opacity group-hover:opacity-100' />
+										<span className='h-1 w-1 rounded-full bg-orange-500 opacity-0 transition-opacity group-hover:opacity-100 group-[.active]:opacity-100' />
+
 										{label}
-									</Link>
+									</NavLink>
 								</li>
 							))}
 						</ul>
 					</div>
-
 					{/* Contact */}
 					<div>
 						<h3 className='mb-7 text-xs font-bold uppercase tracking-[0.2em] text-white'>

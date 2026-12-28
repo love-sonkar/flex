@@ -7,3 +7,29 @@
 .fw span{position:absolute;right:72px;background:var(--ink);color:#fff;padding:8px 12px;font:600 13px 'Space Grotesk';white-space:nowrap;opacity:0;transform:translateX(8px);transition:.3s;pointer-events:none}
 @media(hover:hover){.fw:hover span,.fw:focus-visible span{opacity:1;transform:none}}@media(max-width:560px){.fw span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* scrollbar */
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f97316; /* orange-500 */
+  border-radius: 10px;
+  border: 1px solid #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ea580c; /* orange-600 */
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #f97316 #0a0a0a;
+}
