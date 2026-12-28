@@ -6,7 +6,5 @@
     "build": "npm run build",
     "output_directory": "dist"
   },
-  "spa_fallback": {
-    "status": 200
-  }
+  "spa_fallback": "/index.html"
 }
