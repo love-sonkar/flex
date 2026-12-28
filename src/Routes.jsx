@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { createHashRouter, Navigate } from 'react-router-dom';
 import LandingPage from './pages/LandingPage';
 import Layout from './pages/Layout';
 import AboutUsPage from './pages/AboutUsPage';
@@ -11,7 +11,7 @@ const RouteMismatchWrapper = () => {
 	return <Navigate to='/' />;
 };
 
-const Routes = createBrowserRouter([
+const Routes = createHashRouter([
 	{
 		path: '/',
 		element: <Layout />,
