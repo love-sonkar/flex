@@ -1,5 +1,11 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App';
-import './styles/global.css';
-createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);
+import { RouterProvider } from 'react-router-dom';
+import './styles/index.css';
+import Routes from './Routes';
+
+createRoot(document.getElementById('root')).render(
+	<React.StrictMode>
+		<RouterProvider router={Routes} />
+	</React.StrictMode>,
+);

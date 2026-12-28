@@ -1,7 +1,8 @@
-import { HERO } from '../data/services';
 import { MSG } from '../data/business';
+import { HERO } from '../data/services';
 import { waUrl, waLinkProps } from '../utils/whatsapp';
 import Placeholder from './Placeholder';
+
 export default function Hero() {
 	return (
 		<section id='home' class='home' style={{ paddingBlock: 0 }}>

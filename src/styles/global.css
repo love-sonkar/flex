@@ -1,10 +1,10 @@
 @import "tailwindcss";
 :root{--ink:#111111;--paper:#F8F7F3;--alt:#EFEDE5;--or:#FF5A1F;--ye:#FFD43B;--bl:#315CFF;--mut:#555;--ease:cubic-bezier(.2,.8,.2,1);--pad:clamp(20px,5vw,64px);--max:1180px;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.7 Inter,system-ui,sans-serif;overflow-x:hidden}
 h1,h2,h3,.sg{font-family:'Space Grotesk',Inter,sans-serif}
-a{color:inherit}img{display:block;max-width:100%}
+
 :focus-visible{outline:3px solid var(--bl);outline-offset:3px}
 .dk :focus-visible{outline-color:var(--ye)}
 .wrap{max-width:var(--max);margin:0 auto}
@@ -22,8 +22,8 @@ h2{font-size:clamp(32px,4.8vw,56px);line-height:1.08;letter-spacing:-.02em;max-w
 
 .ann{background:var(--ye);color:var(--ink);text-align:center;font:600 12.5px/1.4 'Space Grotesk';letter-spacing:.04em;padding:9px var(--pad)}
 /* header */
-header.top{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink);transition:box-shadow .3s}
-header.top.s{box-shadow:0 6px 20px #0002}
+/* header.top{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink);transition:box-shadow .3s} */
+/* header.top.s{box-shadow:0 6px 20px #0002} */
 .hb{display:flex;justify-content:space-between;align-items:center;max-width:var(--max);margin:0 auto;padding:12px var(--pad)}
 .logo{text-decoration:none;line-height:1.05}.logo b{display:block;font:700 22px 'Space Grotesk'}.logo small{font:500 9px 'Space Grotesk';letter-spacing:.14em}
 .nv{display:flex;gap:24px;align-items:center;list-style:none}

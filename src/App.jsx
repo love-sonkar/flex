@@ -13,23 +13,24 @@ import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+
 export default function App() {
 	const root = useRef(null);
 	useMotion(root);
 	return (
 		<div ref={root}>
-			<AnnouncementBar />
+			{/* <AnnouncementBar /> */}
 			<Header />
 			<main>
 				<Hero />
-				<BrandIntro />
+				{/* <BrandIntro />
 				<Services />
 				<Portfolio />
 				<WhyChooseUs />
 				<PrintingGuide />
 				<Testimonials />
 				<FAQ />
-				<Contact />
+				<Contact /> */}
 			</main>
 			<Footer />
 			<FloatingWhatsApp />
