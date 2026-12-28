@@ -1,10 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
-	ArrowDown,
 	ArrowRight,
 	ArrowUpRight,
-	Check,
 	Image as ImageIcon,
 	MapPin,
 	MessageCircle,
@@ -14,21 +12,15 @@ import {
 	Star,
 	Navigation,
 	Quote,
+	CheckCircle2,
 } from 'lucide-react';
-
-import Placeholder from '../components/Placeholder';
+import { motion, AnimatePresence } from 'motion/react';
 import { MSG } from '../data/business';
-import { SERVICES } from '../data/services';
-import { serviceMessage, waLinkProps, waUrl } from '../utils/whatsapp';
+import { waLinkProps, waUrl } from '../utils/whatsapp';
 import { REVIEWS } from '../data/reviews';
-
-const highlights = [
-	'Creative Design',
-	'Quality Printing',
-	'Business Advertising',
-];
-
-const serviceIcons = [Printer, Palette, ImageIcon];
+import { DESIGN } from '../data/designs';
+import LandingPandalBanner from '../components/LandingPandalBanner';
+import WorkShowcase from '../components/WorkShowcase';
 
 const processSteps = [
 	{
@@ -54,42 +46,34 @@ const processSteps = [
 	},
 ];
 
-const latestDesigns = [
-	{
-		id: 1,
-		title: 'Creative Advertising',
-		category: 'Creative Design',
-		image:
-			'https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=900&q=85',
-	},
-	{
-		id: 2,
-		title: 'Promotional Displays',
-		category: 'Banner Design',
-		image:
-			'https://images.unsplash.com/photo-1504274066651-8d31a536b11a?w=900&q=85',
-	},
-	{
-		id: 3,
-		title: 'Business Branding',
-		category: 'Branding',
-		image:
-			'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&q=85',
-	},
-];
-
 const mapsUrl =
 	'https://www.google.com/maps/place/Yuvraj+advertising+and+Flex+Printing/@20.8316899,81.7135127,17z/data=!3m1!4b1!4m6!3m5!1s0x3a2f335a31817e21:0xbbdd7045b54cd98d!8m2!3d20.8316899!4d81.7160876!16s%2Fg%2F11y3141sm4';
 
+const highlights = [
+	'HD Printing',
+	'Creative Designing',
+	'Professional Quality',
+];
+
 export default function LandingPage() {
-	const [activeService, setActiveService] = useState(0);
+	const headlines = ['को नई पहचान।', 'को नया लुक।', 'को खास अंदाज़।'];
+
+	const [activeHeadline, setActiveHeadline] = useState(0);
+
+	useEffect(() => {
+		const interval = setInterval(() => {
+			setActiveHeadline((prev) => (prev + 1) % headlines.length);
+		}, 3000);
+
+		return () => clearInterval(interval);
+	}, []);
 
 	return (
 		<main className='overflow-hidden bg-[#090909] text-white'>
 			{/* HERO */}
 			<section
 				id='home'
-				className='relative isolate min-h-[680px] overflow-hidden border-b border-white/[0.06] lg:min-h-[760px]'
+				className='relative isolate min-h-[680px] mt-8 overflow-hidden border-b border-white/[0.06] lg:min-h-[760px]'
 			>
 				<div className='pointer-events-none absolute inset-0 -z-10'>
 					<div className='absolute -right-40 top-0 h-[550px] w-[550px] rounded-full bg-orange-600/[0.10] blur-[140px]' />
@@ -105,133 +89,117 @@ export default function LandingPage() {
 					/>
 				</div>
 
-				<div className='mx-auto grid min-h-[680px] max-w-[1280px] items-center gap-12 px-5 py-20 sm:px-8 lg:min-h-[760px] lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:px-12'>
-					<div className='relative z-10'>
-						<div className='mb-7 inline-flex items-center gap-3 rounded-full border border-orange-500/20 bg-orange-500/[0.07] px-4 py-2'>
-							<span className='relative flex h-2 w-2'>
+				<div className='mx-auto grid min-h-[680px] max-w-[1280px] items-center gap-12 px-5 py-20 sm:px-8 lg:min-h-[760px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8 lg:px-12'>
+					<div className='relative z-10 w=[700px]'>
+						{/* Decorative glow */}
+						<div className='pointer-events-none absolute -left-24 -top-28 -z-10 h-72 w-72 rounded-full bg-orange-600/10 blur-[100px]' />
+
+						{/* Brand badge */}
+						<div className='mb-8 inline-flex items-center gap-3 rounded-full border border-orange-500/25 bg-orange-500/[0.08] px-5 py-2.5 shadow-[0_0_30px_rgba(249,115,22,0.06)]'>
+							<span className='relative flex h-2.5 w-2.5'>
 								<span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-500 opacity-60' />
-								<span className='relative inline-flex h-2 w-2 rounded-full bg-orange-500' />
+								<span className='relative inline-flex h-2.5 w-2.5 rounded-full bg-orange-500' />
 							</span>
 
-							<span className='text-[10px] font-bold uppercase tracking-[2px] text-orange-400'>
+							<span className='text-[10px] font-bold uppercase tracking-[2.5px] text-orange-400 sm:text-xs'>
 								Yuvraj Advertising & Flex Printing
 							</span>
+
+							<Sparkles size={14} className='text-orange-400' />
 						</div>
 
-						<p className='mb-5 text-xs font-semibold uppercase tracking-[3px] text-[#a49a8d]'>
-							Flex Printing · Designing · Advertising
-						</p>
+						{/* Eyebrow */}
+						<div className='mb-5 flex items-center gap-3'>
+							<span className='h-px w-8 bg-orange-500' />
+							<p className='text-[10px] font-bold uppercase tracking-[3px] text-[#b7a99a] sm:text-xs'>
+								HD Printing · Creative Designing · Professional Quality
+							</p>
+						</div>
 
-						<h1 className='max-w-[750px] font-serif text-[48px] font-medium leading-[1.08] tracking-tight text-[#f5f0e9] sm:text-6xl md:text-7xl xl:text-[82px]'>
-							Your Ideas.
+						{/* Main heading */}
+						<h1 className='max-w-full font-serif text-[clamp(30px,7vw,43px)] font-extrabold leading-[1.3] tracking-tight text-[#f5f0e9] sm:text-6xl md:text-7xl xl:text-[82px]'>
+							आपके हर विचार
 							<br />
-							Our Creativity.
-							<br />
-							<span className='italic text-orange-500'>
-								Printed to Impress.
+							<span className='relative inline-block max-w-full font-extrabold not-italic text-orange-500'>
+								<AnimatePresence mode='wait' initial={false}>
+									<motion.span
+										key={activeHeadline}
+										initial={{ opacity: 0, y: 25, filter: 'blur(6px)' }}
+										animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+										exit={{ opacity: 0, y: -20, filter: 'blur(6px)' }}
+										transition={{
+											duration: 0.55,
+											ease: [0.22, 1, 0.36, 1],
+										}}
+										className='block break-words'
+									>
+										{headlines[activeHeadline]}
+									</motion.span>
+								</AnimatePresence>
+
+								<span className='absolute -bottom-1 left-0 h-[3px] w-2/3 rounded-full bg-gradient-to-r from-orange-500 to-transparent sm:-bottom-2' />
 							</span>
 						</h1>
 
-						<p className='mt-7 max-w-[510px] text-sm leading-8 text-[#aaa39a] sm:text-base'>
-							From eye-catching flex banners to creative posters and impactful
-							advertising, we turn your ideas into visuals that make your brand
-							impossible to ignore.
+						{/* Description */}
+						<p className='mt-9 max-w-[620px] text-sm leading-8 text-[#aaa39a] sm:text-base sm:leading-9'>
+							आपके हर विचार को देते हैं शानदार डिजाइन और बेहतरीन प्रिंटिंग का
+							रूप! कुरूद में Flex Printing, Banner, Poster और Advertising के लिए
+							आपका भरोसेमंद प्रिंटिंग पार्टनर।
 						</p>
 
-						<div className='mt-9 flex flex-col gap-3 sm:flex-row'>
+						<p className='mt-3 max-w-[590px] border-l-2 border-orange-500/60 pl-4 text-sm leading-7 text-[#e2d6c9] sm:text-base'>
+							अपने बिजनेस, दुकान, संस्था और खास आयोजनों को दीजिए एक आकर्षक
+							पहचान।
+						</p>
+
+						{/* CTA buttons */}
+						<div className='mt-10 flex flex-col gap-4 sm:flex-row'>
 							<a
 								href={waUrl(MSG.hero)}
 								{...waLinkProps}
-								className='inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full bg-orange-600 px-8 py-4 text-sm font-bold text-white shadow-[0_10px_35px_rgba(234,88,12,0.20)] transition duration-300 hover:-translate-y-1 hover:bg-orange-500'
+								className='group inline-flex items-center justify-center gap-3 rounded-full bg-orange-500 px-8 py-4 text-sm font-bold text-white shadow-[0_8px_30px_rgba(249,115,22,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-orange-600 hover:shadow-[0_12px_40px_rgba(249,115,22,0.3)]'
 							>
-								<MessageCircle size={18} />
 								Contact Us
-								<ArrowUpRight size={17} />
+								<ArrowUpRight
+									size={18}
+									className='transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1'
+								/>
 							</a>
 
 							<a
 								href='#services'
-								className='inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full border border-white/15 bg-white/[0.04] px-8 py-4 text-sm font-semibold text-white transition hover:border-orange-500/50 hover:bg-orange-500/10'
+								className='group inline-flex items-center justify-center gap-3 rounded-full border border-white/15 bg-white/[0.03] px-8 py-4 text-sm font-semibold text-[#f5f0e9] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:bg-orange-500/10'
 							>
 								Explore Services
-								<ArrowDown size={16} />
+								<ArrowUpRight
+									size={18}
+									className='text-orange-400 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1'
+								/>
 							</a>
 						</div>
 
-						<div className='mt-12 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/[0.08] pt-7'>
+						{/* Highlights */}
+						<div className='mt-12 flex flex-wrap gap-3 border-t border-white/[0.09] pt-7'>
 							{highlights.map((item) => (
-								<div key={item} className='flex items-center gap-2'>
-									<Check size={14} className='text-orange-500' />
-									<span className='text-[11px] font-medium text-[#b7afa5]'>
-										{item}
-									</span>
+								<div
+									key={item}
+									className='inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.035] px-4 py-2.5 text-[11px] font-medium tracking-wide text-[#c8beb3] transition-all duration-300 hover:border-orange-500/30 hover:bg-orange-500/[0.07] hover:text-orange-300'
+								>
+									<CheckCircle2 size={14} className='text-orange-500' />
+									{item}
 								</div>
 							))}
 						</div>
 					</div>
-
 					{/* HERO BRAND VISUAL */}
-					<div className='relative mx-auto w-full max-w-[550px] lg:ml-auto'>
-						<div className='absolute -inset-5 rounded-[40px] bg-orange-600/[0.07] blur-3xl' />
 
-						<div className='relative overflow-hidden rounded-[28px] border border-white/10 bg-[#11100e] p-5 shadow-2xl sm:p-8'>
-							<div className='mb-6 flex items-center justify-between'>
-								<div>
-									<p className='text-[9px] font-bold uppercase tracking-[3px] text-orange-500'>
-										CREATIVE STUDIO
-									</p>
-									<p className='mt-1 text-xs text-[#aaa39a]'>
-										Ideas into reality
-									</p>
-								</div>
-
-								<div className='flex h-10 w-10 items-center justify-center rounded-full border border-orange-500/20 bg-orange-500/10 text-orange-500'>
-									<Sparkles size={19} />
-								</div>
-							</div>
-
-							<div className='relative flex min-h-[300px] items-center justify-center overflow-hidden rounded-2xl border border-white/[0.06] bg-[#f5f1eb] px-5 py-10 sm:min-h-[370px]'>
-								<div className='absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(249,115,22,0.10),transparent_65%)]' />
-
-								<img
-									src='/logo/biglogo.png'
-									alt='Yuvraj Advertising and Flex Printing logo'
-									className='relative z-10 h-auto max-h-[270px] w-full max-w-[390px] object-contain sm:max-h-[320px]'
-								/>
-							</div>
-
-							<div className='mt-6 grid grid-cols-3 divide-x divide-white/10'>
-								{[
-									['01', 'DESIGN'],
-									['02', 'PRINT'],
-									['03', 'CREATE'],
-								].map(([number, label]) => (
-									<div key={number} className='px-3 text-center'>
-										<p className='font-serif text-2xl text-orange-500'>
-											{number}
-										</p>
-										<p className='mt-1 text-[9px] font-bold tracking-[2px] text-[#9b9186]'>
-											{label}
-										</p>
-									</div>
-								))}
-							</div>
-						</div>
-
-						<div className='absolute -bottom-5 -left-3 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#191612] px-4 py-3 shadow-xl sm:-left-8 sm:px-5 sm:py-4'>
-							<div className='flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500'>
-								<Star size={19} />
-							</div>
-
-							<div>
-								<p className='text-xs font-bold text-white'>
-									Creative Excellence
-								</p>
-								<p className='mt-1 text-[10px] text-[#999087]'>
-									Every detail matters
-								</p>
-							</div>
-						</div>
+					<div className='relative z-10 flex w-full items-center justify-center lg:sticky lg:top-24 self-start'>
+						<img
+							src='/logo/biglogo.jpeg'
+							alt='Yuvraj Advertising and Flex Printing logo'
+							className='h-auto w-full max-w-[420px] rounded-xl object-contain lg:max-w-[500px]'
+						/>
 					</div>
 				</div>
 			</section>
@@ -240,9 +208,9 @@ export default function LandingPage() {
 			<section className='border-b border-white/[0.06] bg-[#0d0d0d] px-5 py-8 sm:px-8'>
 				<div className='mx-auto flex max-w-[1280px] flex-col justify-between gap-5 sm:flex-row sm:items-center'>
 					<p className='max-w-[580px] font-serif text-xl leading-relaxed text-[#e8e0d6] sm:text-2xl'>
-						Making your brand
-						<span className='italic text-orange-500'> stand out </span>
-						through creative printing and advertising.
+						Aapke brand ko banayein
+						<span className='italic text-orange-500'> sabse alag </span>
+						with creative printing aur advertising.
 					</p>
 
 					<div className='flex items-center gap-3 text-xs text-[#a39a90]'>
@@ -251,95 +219,8 @@ export default function LandingPage() {
 					</div>
 				</div>
 			</section>
-
-			{/* SERVICES */}
-			<section
-				id='services'
-				className='relative px-5 py-20 sm:px-8 sm:py-24 lg:py-28'
-			>
-				<div className='pointer-events-none absolute right-0 top-20 h-72 w-72 rounded-full bg-orange-600/[0.05] blur-[120px]' />
-
-				<div className='relative mx-auto max-w-[1280px]'>
-					<div className='mb-12 grid gap-6 md:grid-cols-[1fr_0.7fr] md:items-end'>
-						<div>
-							<div className='mb-5 flex items-center gap-3'>
-								<span className='h-px w-8 bg-orange-500' />
-								<span className='text-[10px] font-bold uppercase tracking-[3px] text-orange-500'>
-									WHAT WE DO
-								</span>
-							</div>
-
-							<h2 className='max-w-[650px] font-serif text-4xl leading-tight text-[#f5f0e9] sm:text-5xl md:text-6xl'>
-								Three Ways to Make
-								<br />
-								Your Brand{' '}
-								<span className='italic text-orange-500'>Stand Out.</span>
-							</h2>
-						</div>
-
-						<p className='max-w-[420px] text-sm leading-8 text-[#a49a90] md:ml-auto'>
-							Discover our printing, designing and advertising solutions created
-							to help businesses communicate, promote and grow.
-						</p>
-					</div>
-
-					<div className='grid grid-cols-1 gap-5 md:grid-cols-3'>
-						{SERVICES.map((service, index) => {
-							const Icon = serviceIcons[index % serviceIcons.length];
-
-							return (
-								<article
-									key={service.t}
-									onMouseEnter={() => setActiveService(index)}
-									className={`group relative overflow-hidden rounded-2xl border bg-[#11100e] transition-all duration-300 ${
-										activeService === index
-											? 'border-orange-500/40 shadow-[0_15px_50px_rgba(234,88,12,0.07)]'
-											: 'border-white/[0.07] hover:border-orange-500/30'
-									}`}
-								>
-									<div className='relative h-[230px] overflow-hidden bg-[#191612] sm:h-[260px]'>
-										<div className='h-full w-full transition duration-700 group-hover:scale-105'>
-											<Placeholder item={{ ...service, label: service.t }} />
-										</div>
-
-										<div className='absolute inset-0 bg-gradient-to-t from-[#11100e] via-transparent to-black/10' />
-
-										<div className='absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-black/40 text-orange-400 backdrop-blur'>
-											<Icon size={20} />
-										</div>
-
-										<span className='absolute right-5 top-5 font-serif text-3xl text-white/40'>
-											0{index + 1}
-										</span>
-									</div>
-
-									<div className='relative px-6 pb-7 pt-2 sm:px-7'>
-										<h3 className='font-serif text-2xl text-[#f5f0e9] transition group-hover:text-orange-400'>
-											{service.t}
-										</h3>
-
-										<p className='mt-3 min-h-[70px] text-xs leading-7 text-[#a49a90]'>
-											{service.d}
-										</p>
-
-										<div className='mt-6 border-t border-white/[0.08] pt-5'>
-											<a
-												href={waUrl(serviceMessage(service.m))}
-												{...waLinkProps}
-												aria-label={`Enquire about ${service.t} on WhatsApp`}
-												className='inline-flex min-h-[42px] items-center gap-3 text-xs font-bold text-orange-500 transition hover:gap-4 hover:text-orange-400'
-											>
-												Enquire on WhatsApp
-												<ArrowUpRight size={17} />
-											</a>
-										</div>
-									</div>
-								</article>
-							);
-						})}
-					</div>
-				</div>
-			</section>
+			<WorkShowcase />
+			<LandingPandalBanner />
 
 			{/* THREE-STEP GRID */}
 			<section className='px-5 py-16 sm:px-8 sm:py-20'>
@@ -420,7 +301,7 @@ export default function LandingPage() {
 					</div>
 
 					<div className='grid gap-5 sm:grid-cols-2 lg:grid-cols-3'>
-						{latestDesigns.map((design, index) => (
+						{DESIGN.map((design, index) => (
 							<Link
 								to='/work'
 								key={design.id}

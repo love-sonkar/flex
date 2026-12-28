@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 
 import { Menu, X, ArrowUpRight, Phone } from 'lucide-react';
 import { NAV } from '../data/navigation';
+import { waLinkProps, waUrl } from '../utils/whatsapp';
 
 export default function Header() {
 	const [open, setOpen] = useState(false);
@@ -35,20 +36,24 @@ export default function Header() {
 	};
 	return (
 		<header
-			className={`fixed inset-x-0 top-0 z-[1000] border-b transition-all duration-300 ${
+			className={`fixed inset-x-0 top-0 z-[999] border-b transition-all duration-300 ${
 				scrolled
 					? 'border-orange-500/20 bg-[#080808]/95 shadow-xl shadow-black/20 backdrop-blur-xl'
 					: 'border-white/[0.08] bg-[#080808]'
 			}`}
 		>
 			<div
-				className='mx-auto flex h-[78px] max-w-[1200px] items-center justify-between px-5 sm:px-8 lg:px-16'
+				className='mx-auto flex h-[78px] max-w-[1200px] items-center justify-between '
 				style={{ margin: '0 auto' }}
 			>
 				{/* Logo */}
-				<NavLink to='/' onClick={() => setOpen(false)} className='shrink-0'>
+				<NavLink
+					to='/'
+					onClick={() => setOpen(false)}
+					className='shrink-0 bg-white rounded-full pl-1 pr-2'
+				>
 					<img
-						src='/logo/logo.png'
+						src='/logo/logo2.png'
 						alt='Yuvraj Advertising & Flex Printing'
 						className='h-auto w-[145px] object-contain sm:w-[170px] rounded'
 					/>
@@ -96,7 +101,8 @@ export default function Header() {
 					</a>
 
 					<NavLink
-						to='/contact'
+						to={waUrl()}
+						{...waLinkProps}
 						className='group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md !px-6 !py-3 text-xs font-bold uppercase tracking-wider text-black !bg-orange-500 transition-all duration-300 hover:!bg-orange-400'
 					>
 						Let's Talk

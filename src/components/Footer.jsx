@@ -27,9 +27,12 @@ export default function Footer() {
 				<div className='grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 sm:gap-x-12 sm:gap-y-14 lg:grid-cols-[1.4fr_0.7fr_1fr] lg:gap-20 lg:py-16'>
 					{/* Brand */}
 					<div>
-						<Link to='/' className='inline-block'>
+						<Link
+							to='/'
+							className='inline-block bg-white h-[60px] rounded-full pr-2'
+						>
 							<img
-								src='/logo/logo.png'
+								src='/logo/logo2.png'
 								alt='Yuvraj Advertising & Flex Printing'
 								className='mb-6 w-[180px] object-contain'
 							/>

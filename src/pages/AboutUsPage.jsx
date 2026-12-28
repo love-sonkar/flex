@@ -1,9 +1,5 @@
-import React, { useState } from 'react';
 import {
-	Menu,
-	X,
 	ArrowUpRight,
-	ArrowRight,
 	Phone,
 	MessageCircle,
 	MapPin,
@@ -13,103 +9,54 @@ import {
 	Layers,
 	Image as ImageIcon,
 	CheckCircle2,
-	Instagram,
+	Sparkles,
 } from 'lucide-react';
-import Wrapper from '../components/Wrapper';
+import AboutHero from '../components/AboutHero';
 
 const WHATSAPP_NUMBER = '918871615700';
 
 const services = [
 	{
 		number: '01',
-		title: 'Flex Printing',
+		title: 'फ्लेक्स बैनर प्रिंटिंग',
 		description:
-			'High-quality flex printing for shop branding, outdoor advertising, promotions and events.',
+			'शानदार रंगों और बेहतरीन क्वालिटी में सभी प्रकार के फ्लेक्स बैनर।',
 		icon: Printer,
 	},
 	{
 		number: '02',
-		title: 'Banner & Posters',
+		title: 'पोस्टर एवं पम्पलेट प्रिंटिंग',
 		description:
-			'Eye-catching banners and posters designed to make your message impossible to miss.',
+			'बिजनेस प्रमोशन, ऑफर और प्रचार के लिए आकर्षक पोस्टर एवं पम्पलेट।',
 		icon: ImageIcon,
 	},
 	{
 		number: '03',
-		title: 'Creative Designing',
+		title: 'विनाइल एवं स्टिकर प्रिंटिंग',
 		description:
-			'Creative layouts and visual designs that give your business a recognizable identity.',
-		icon: Palette,
+			'दुकानों, वाहनों और विभिन्न सतहों के लिए शानदार स्टिकर एवं विनाइल प्रिंटिंग।',
+		icon: Layers,
 	},
 	{
 		number: '04',
-		title: 'Custom Advertising',
+		title: 'शॉप ब्रांडिंग एवं विज्ञापन',
+		description: 'दुकानों के बोर्ड, बैनर और ब्रांडिंग के लिए आकर्षक डिजाइन।',
+		icon: Palette,
+	},
+	{
+		number: '05',
+		title: 'राजनीतिक एवं इवेंट प्रिंटिंग',
 		description:
-			'Customized advertising and printing solutions for businesses, celebrations and occasions.',
-		icon: Layers,
+			'राजनीतिक कार्यक्रमों, रैलियों, सामाजिक आयोजनों और त्योहारों के लिए प्रिंटिंग।',
+		icon: Printer,
+	},
+	{
+		number: '06',
+		title: 'कस्टम ग्राफिक डिजाइनिंग',
+		description: 'आपकी जरूरत और पसंद के अनुसार क्रिएटिव एवं शानदार डिजाइन।',
+		icon: Sparkles,
 	},
 ];
-
-const portfolio = [
-	{
-		title: 'Outdoor Advertising',
-		category: 'Flex & Banner Printing',
-		image:
-			'https://images.unsplash.com/photo-1531058020387-3be344556be6?w=900&q=85',
-		className: 'md:col-span-2',
-	},
-	{
-		title: 'Creative Visuals',
-		category: 'Design & Branding',
-		image:
-			'https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=700&q=85',
-		className: '',
-	},
-	{
-		title: 'Print Production',
-		category: 'Professional Printing',
-		image:
-			'https://images.unsplash.com/photo-1504274066651-8d31a536b11a?w=700&q=85',
-		className: '',
-	},
-	{
-		title: 'Brand Experiences',
-		category: 'Advertising & Promotion',
-		image:
-			'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&q=85',
-		className: 'md:col-span-2',
-	},
-];
-
-const navigation = [
-	{ label: 'Home', href: '/' },
-	{ label: 'Services', href: '#services' },
-	{ label: 'Our Work', href: '#work' },
-	{ label: 'About', href: '#about' },
-	{ label: 'Contact', href: '#contact' },
-];
-
-function BrandLogo() {
-	return (
-		<a href='#home' className='flex items-center gap-3 shrink-0'>
-			<div className='relative flex h-12 w-12 items-center justify-center rounded-xl border border-orange-500/40 bg-white text-black shadow-[0_0_25px_rgba(249,115,22,0.12)]'>
-				<div className='text-center leading-none'>
-					<span className='block font-serif text-3xl font-black'>Y</span>
-					<span className='block text-[7px] font-black tracking-[1px]'>
-						ADVERTISING
-					</span>
-				</div>
-			</div>
-
-			<div>
-				<p className='font-serif text-lg tracking-[1.5px] text-white'>YUVRAJ</p>
-				<p className='text-[9px] font-semibold tracking-[2.5px] text-orange-500'>
-					ADVERTISING & FLEX
-				</p>
-			</div>
-		</a>
-	);
-}
 
 function SectionLabel({ children }) {
 	return (
@@ -122,9 +69,9 @@ function SectionLabel({ children }) {
 	);
 }
 
-function WhatsAppButton({ children = "Let's Talk", className = '' }) {
+function WhatsAppButton({ children = 'बात करें', className = '' }) {
 	const message = encodeURIComponent(
-		'Hello Yuvraj Advertising & Flex Printing, I would like to enquire about your services.',
+		'नमस्ते युवराज एडवरटाइजिंग एंड फ्लेक्स प्रिंटिंग, मैं आपकी सेवाओं के बारे में जानकारी लेना चाहता हूँ।',
 	);
 
 	return (
@@ -142,79 +89,35 @@ function WhatsAppButton({ children = "Let's Talk", className = '' }) {
 }
 
 export default function AboutUsPage() {
-	const [menuOpen, setMenuOpen] = useState(false);
-
 	return (
 		<main
 			id='home'
-			className='min-h-screen overflow-hidden bg-[#090806] font-sans text-[#e9dfd2] selection:bg-orange-500 selection:text-white  '
+			className='min-h-screen overflow-hidden bg-[#090806] font-sans text-[#e9dfd2] selection:bg-orange-500 selection:text-white'
 		>
-			<section id='about' className='relative z-10 px-5 pb-20 pt-16 md:pt-24'>
-				<div className='mx-auto'>
-					<SectionLabel>WHO WE ARE</SectionLabel>
+			{/* हमारे बारे में */}
+			<AboutHero />
 
-					<h1 className='max-w-[750px] font-serif text-4xl leading-[1.12] tracking-tight text-[#f5eee5] sm:text-5xl md:text-[58px]'>
-						Bringing Your <span className='italic text-orange-500'>Ideas</span>{' '}
-						to Life Through Print.
-					</h1>
-
-					<div className='mt-8 max-w-[690px] space-y-5 text-[13px] leading-[2] text-[#b8aa9a] md:text-sm'>
-						<p>
-							Welcome to{' '}
-							<strong className='text-[#eee3d6]'>
-								Yuvraj Advertising & Flex Printing
-							</strong>{' '}
-							— your destination for creative advertising and quality printing
-							solutions in Kurud, Chhattisgarh.
-						</p>
-
-						<p>
-							We believe every business, event and idea deserves to stand out.
-							From attractive flex banners to customized advertising materials,
-							our goal is to help bring your vision to life through impactful
-							visuals.
-						</p>
-
-						<p>
-							Whether you are promoting your business, preparing for a special
-							occasion or looking for creative printing solutions, we aim to
-							deliver work that gets noticed.
-						</p>
-
-						<p>
-							For us, advertising is more than putting a design on a surface. It
-							is about making your message visible, memorable and meaningful.
-						</p>
-					</div>
-
-					<div className='mt-9 flex flex-wrap gap-3'>
-						<WhatsAppButton>Discuss your project</WhatsAppButton>
-						<a
-							href='#services'
-							className='inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 text-xs font-semibold text-[#d6c9ba] transition hover:border-orange-500/50 hover:text-orange-500'
-						>
-							Explore services <ArrowRight size={14} />
-						</a>
-					</div>
-				</div>
-			</section>
-
-			{/* Services */}
-			<section id='services' className='relative z-10 px-5 py-20'>
-				<div className='mx-auto '>
-					<SectionLabel>WHAT WE DO</SectionLabel>
+			{/* हमारी सेवाएं */}
+			<section id='services' className='relative z-10 px-5 py-20 md:py-24'>
+				<div className='mx-auto max-w-[1280px]'>
+					<SectionLabel>हम क्या करते हैं</SectionLabel>
 
 					<div className='mb-9 flex flex-wrap items-end justify-between gap-4'>
-						<h2 className='font-serif text-3xl text-[#f5eee5] md:text-4xl'>
-							Creative Work.{' '}
-							<span className='italic text-orange-500'>Real Impact.</span>
-						</h2>
-						<span className='text-xs text-[#887c70]'>
-							Our expertise / 01—04
-						</span>
+						<div>
+							<h2 className='font-serif text-3xl font-bold text-[#f5eee5] md:text-4xl'>
+								हमारी प्रिंटिंग सेवाएं
+							</h2>
+
+							<p className='mt-3 max-w-xl text-sm leading-7 text-[#a99b8b]'>
+								आपके बिजनेस, दुकान और खास आयोजनों के लिए प्रिंटिंग एवं डिजाइनिंग
+								की सभी सुविधाएं एक ही जगह।
+							</p>
+						</div>
+
+						<span className='text-xs text-[#887c70]'>हमारी सेवाएं / 01—06</span>
 					</div>
 
-					<div className='grid gap-3 sm:grid-cols-2'>
+					<div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
 						{services.map((service) => {
 							const Icon = service.icon;
 
@@ -227,50 +130,59 @@ export default function AboutUsPage() {
 										<span className='font-serif text-sm text-orange-500'>
 											/ {service.number}
 										</span>
+
 										<div className='rounded-xl border border-orange-500/20 bg-orange-500/[0.08] p-3 text-orange-500 transition group-hover:bg-orange-500 group-hover:text-white'>
 											<Icon size={19} />
 										</div>
 									</div>
 
-									<h3 className='mb-3 font-serif text-xl text-[#f2e9de]'>
+									<h3 className='mb-3 font-serif text-xl font-bold text-[#f2e9de]'>
 										{service.title}
 									</h3>
 
-									<p className='text-xs leading-7 text-[#a99b8b]'>
+									<p className='min-h-[56px] text-xs leading-7 text-[#a99b8b]'>
 										{service.description}
 									</p>
 
-									<div className='mt-6 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-orange-500 opacity-0 transition group-hover:opacity-100'>
-										Enquire now <ArrowUpRight size={13} />
-									</div>
+									<a
+										href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+											`नमस्ते, मुझे ${service.title} के बारे में जानकारी चाहिए। कृपया अधिक जानकारी दें।`,
+										)}`}
+										target='_blank'
+										rel='noreferrer'
+										className='mt-6 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-orange-500 transition group-hover:gap-3'
+									>
+										जानकारी लें <ArrowUpRight size={13} />
+									</a>
 								</article>
 							);
 						})}
 					</div>
 				</div>
 			</section>
-			{/* Why choose us */}
-			<section className='relative z-10 px-5 py-20'>
-				<div className='mx-auto rounded-3xl border border-[#38271b] bg-[#120e0a] p-7 md:p-12'>
-					<SectionLabel>OUR APPROACH</SectionLabel>
 
-					<h2 className='max-w-[570px] font-serif text-3xl leading-tight text-[#f5eee5] md:text-4xl'>
-						Good Design Deserves{' '}
-						<span className='italic text-orange-500'>Great Execution.</span>
+			{/* हमें क्यों चुनें */}
+			<section className='relative z-10 px-5 py-20'>
+				<div className='mx-auto max-w-[1280px] rounded-3xl border border-[#38271b] bg-[#120e0a] p-7 md:p-12'>
+					<SectionLabel>हमारा काम करने का तरीका</SectionLabel>
+
+					<h2 className='max-w-[570px] font-serif text-3xl font-bold leading-tight text-[#f5eee5] md:text-4xl'>
+						बेहतरीन डिजाइन के साथ{' '}
+						<span className='italic text-orange-500'>शानदार प्रिंटिंग।</span>
 					</h2>
 
 					<p className='mt-5 max-w-[580px] text-xs leading-7 text-[#aa9c8c] md:text-sm'>
-						Every project starts with understanding what you need. We focus on
-						creative presentation, suitable printing solutions and making the
-						process straightforward from enquiry to delivery.
+						हम हर काम की शुरुआत आपकी जरूरत को समझने से करते हैं। हमारा प्रयास
+						रहता है कि आपको आकर्षक डिजाइन, बेहतरीन प्रिंटिंग और शुरुआत से लेकर
+						काम पूरा होने तक एक आसान एवं अच्छा अनुभव मिले।
 					</p>
 
 					<div className='mt-9 grid gap-5 sm:grid-cols-2'>
 						{[
-							'Creative advertising solutions',
-							'Attention to visual presentation',
-							'Customized printing requirements',
-							'Customer-focused communication',
+							'क्रिएटिव विज्ञापन एवं डिजाइनिंग',
+							'डिजाइन की बारीकियों पर विशेष ध्यान',
+							'आपकी जरूरत के अनुसार कस्टम प्रिंटिंग',
+							'ग्राहकों की पसंद और सुझावों को प्राथमिकता',
 						].map((item) => (
 							<div key={item} className='flex items-center gap-3'>
 								<CheckCircle2 className='shrink-0 text-orange-500' size={17} />
@@ -281,36 +193,43 @@ export default function AboutUsPage() {
 				</div>
 			</section>
 
-			{/* Location and contact */}
+			{/* संपर्क एवं लोकेशन */}
 			<section id='contact' className='relative z-10 px-5 pb-24 pt-12'>
-				<div className='mx-auto '>
-					<SectionLabel>COME SAY HELLO</SectionLabel>
+				<div className='mx-auto max-w-[1280px]'>
+					<SectionLabel>आइए, मुलाकात करें</SectionLabel>
 
 					<div className='grid gap-10 md:grid-cols-[1.2fr_0.8fr]'>
 						<div>
-							<h2 className='font-serif text-4xl leading-tight text-[#f5eee5] md:text-5xl'>
-								Have an idea?
+							<h2 className='font-serif text-4xl font-bold leading-tight text-[#f5eee5] md:text-5xl'>
+								कोई नया आइडिया है?
 								<br />
-								<span className='italic text-orange-500'>Let's print it.</span>
+								<span className='italic text-orange-500'>
+									आइए, उसे प्रिंट करें।
+								</span>
 							</h2>
 
 							<p className='mt-5 max-w-[390px] text-xs leading-7 text-[#aa9c8c]'>
-								Need flex printing, advertising designs or customized printing
-								solutions? Get in touch and tell us what you have in mind.
+								फ्लेक्स प्रिंटिंग, विज्ञापन डिजाइन या अपनी पसंद की कस्टम
+								प्रिंटिंग करवानी है? हमसे संपर्क करें और अपने आइडिया के बारे में
+								बताएं।
 							</p>
 
-							<WhatsAppButton className='mt-7'>Chat on WhatsApp</WhatsAppButton>
+							<WhatsAppButton className='mt-7'>
+								व्हाट्सऐप पर बात करें
+							</WhatsAppButton>
 						</div>
 
 						<div className='space-y-6 rounded-2xl border border-[#34251a] bg-[#120f0b] p-6'>
 							<div className='flex gap-4'>
 								<MapPin className='shrink-0 text-orange-500' size={19} />
+
 								<div>
 									<p className='mb-1 text-[10px] font-bold uppercase tracking-widest text-[#76695d]'>
-										Location
+										हमारा पता
 									</p>
+
 									<p className='text-xs leading-6 text-[#ded1c1]'>
-										Kurud, Chhattisgarh, India
+										कुरूद, छत्तीसगढ़, भारत
 									</p>
 								</div>
 							</div>
@@ -319,10 +238,12 @@ export default function AboutUsPage() {
 
 							<div className='flex gap-4'>
 								<Phone className='shrink-0 text-orange-500' size={19} />
+
 								<div>
 									<p className='mb-1 text-[10px] font-bold uppercase tracking-widest text-[#76695d]'>
-										Phone / WhatsApp
+										फोन / व्हाट्सऐप
 									</p>
+
 									<a
 										href='tel:+918871615700'
 										className='text-xs text-[#ded1c1] transition hover:text-orange-500'
@@ -336,12 +257,14 @@ export default function AboutUsPage() {
 
 							<div className='flex gap-4'>
 								<Clock3 className='shrink-0 text-orange-500' size={19} />
+
 								<div>
 									<p className='mb-1 text-[10px] font-bold uppercase tracking-widest text-[#76695d]'>
-										Enquiries
+										जानकारी एवं पूछताछ
 									</p>
+
 									<p className='text-xs leading-6 text-[#ded1c1]'>
-										Contact us for availability and project details.
+										काम की उपलब्धता और अन्य जानकारी के लिए हमसे संपर्क करें।
 									</p>
 								</div>
 							</div>

@@ -3,4 +3,5 @@ export const NAV = [
 	['About', '/about'],
 	['Services', '/services'],
 	['Our Work', '/work'],
+	['Contact', '/contact'],
 ];

@@ -6,112 +6,67 @@ import {
 	ZoomIn,
 	MessageCircle,
 	Image as ImageIcon,
-	Sparkles,
 } from 'lucide-react';
+import { DESIGN } from '../data/designs';
 
 const WHATSAPP_NUMBER = '918871615700';
 
 const categories = [
-	'All Work',
-	'Flex Printing',
-	'Banners',
-	'Shop Branding',
-	'Events',
-	'Creative Design',
+	'सभी काम',
+	'फ्लेक्स प्रिंटिंग',
+	'बैनर एवं पोस्टर',
+	'शॉप ब्रांडिंग',
+	'शादी एवं इवेंट',
+	'क्रिएटिव डिजाइन',
 ];
 
-const projects = [
-	{
-		id: 1,
-		title: 'Outdoor Flex Advertising',
-		category: 'Flex Printing',
-		description:
-			'Large-format flex printing for impactful outdoor business promotions.',
-		image:
-			'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1000&q=85',
-		size: 'large',
-	},
-	{
-		id: 2,
-		title: 'Promotional Banner',
-		category: 'Banners',
-		description: 'Promotional banner concepts designed to attract attention.',
-		image:
-			'https://images.unsplash.com/photo-1504274066651-8d31a536b11a?w=800&q=85',
-		size: 'normal',
-	},
-	{
-		id: 3,
-		title: 'Business Branding',
-		category: 'Shop Branding',
-		description:
-			'Creative visual presentation for business spaces and storefronts.',
-		image:
-			'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&q=85',
-		size: 'normal',
-	},
-	{
-		id: 4,
-		title: 'Event Advertising',
-		category: 'Events',
-		description:
-			'Visual advertising and event presentation ideas for special occasions.',
-		image:
-			'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1000&q=85',
-		size: 'large',
-	},
-	{
-		id: 5,
-		title: 'Creative Visual Design',
-		category: 'Creative Design',
-		description: 'Creative compositions and visual concepts for advertising.',
-		image:
-			'https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800&q=85',
-		size: 'normal',
-	},
-	{
-		id: 6,
-		title: 'Print Production',
-		category: 'Flex Printing',
-		description:
-			'Professional print production and large-format printing inspiration.',
-		image:
-			'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&q=85',
-		size: 'normal',
-	},
-	{
-		id: 7,
-		title: 'Business Promotion',
-		category: 'Banners',
-		description: 'Promotional display concepts for brands and businesses.',
-		image:
-			'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=1000&q=85',
-		size: 'large',
-	},
-	{
-		id: 8,
-		title: 'Brand Identity',
-		category: 'Creative Design',
-		description: 'Visual identity and graphic design inspiration.',
-		image:
-			'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=85',
-		size: 'normal',
-	},
-];
+// आपके वास्तविक DESIGN IDs के अनुसार categories
+const categoryById = {
+	1: 'शॉप ब्रांडिंग',
+	2: 'फ्लेक्स प्रिंटिंग',
+	3: 'बैनर एवं पोस्टर',
+	4: 'शादी एवं इवेंट',
+	5: 'शादी एवं इवेंट',
+	6: 'शादी एवं इवेंट',
+	7: 'क्रिएटिव डिजाइन',
+	8: 'शादी एवं इवेंट',
+	9: 'बैनर एवं पोस्टर',
+};
+
+// DESIGN data को category के साथ तैयार करें
+const projects = DESIGN.map((project) => ({
+	...project,
+	category: project.category || categoryById[project.id] || 'क्रिएटिव डिजाइन',
+	description:
+		project.description ||
+		'हमारे द्वारा तैयार किया गया आकर्षक डिजाइन और प्रिंटिंग का काम।',
+}));
+
+function SectionLabel({ children }) {
+	return (
+		<div className='mb-4 flex items-center gap-2'>
+			<span className='h-px w-6 bg-orange-500' />
+			<span className='text-[10px] font-bold uppercase tracking-[3px] text-orange-500'>
+				{children}
+			</span>
+		</div>
+	);
+}
 
 export default function OurWorkPage() {
-	const [activeCategory, setActiveCategory] = useState('All Work');
+	const [activeCategory, setActiveCategory] = useState('सभी काम');
 	const [selectedProject, setSelectedProject] = useState(null);
 
+	// Category के अनुसार projects filter करें
 	const filteredProjects = useMemo(() => {
-		if (activeCategory === 'All Work') return projects;
+		if (activeCategory === 'सभी काम') return projects;
 
 		return projects.filter((project) => project.category === activeCategory);
 	}, [activeCategory]);
 
 	const openWhatsApp = () => {
 		const message = encodeURIComponent(
-			'Hello Yuvraj Advertising & Flex Printing! I saw your work and would like to discuss a similar project.',
+			'नमस्ते युवराज एडवरटाइजिंग एंड फ्लेक्स प्रिंटिंग! मैंने आपका काम देखा और इसी तरह का प्रोजेक्ट करवाना चाहता हूँ।',
 		);
 
 		window.open(
@@ -132,35 +87,30 @@ export default function OurWorkPage() {
 			{/* Hero */}
 			<section className='relative z-10 px-5 pb-12 pt-20 md:pb-16 md:pt-28'>
 				<div className='mx-auto max-w-[1100px]'>
-					<div className='mb-5 flex items-center gap-2'>
-						<span className='h-px w-6 bg-orange-500' />
-						<span className='text-[10px] font-bold uppercase tracking-[3px] text-orange-500'>
-							OUR PORTFOLIO
-						</span>
-					</div>
+					<SectionLabel>हमारा पोर्टफोलियो</SectionLabel>
 
 					<div className='grid gap-8 md:grid-cols-[1.3fr_0.7fr] md:items-end'>
 						<div>
 							<h1 className='max-w-[750px] font-serif text-5xl leading-[1.08] tracking-tight text-[#f5eee5] sm:text-6xl md:text-[76px]'>
-								Work That
+								ऐसा काम जो
 								<br />
-								Makes an
-								<span className='italic text-orange-500'> Impression.</span>
+								बनाए आपकी
+								<span className='italic text-orange-500'> अलग पहचान।</span>
 							</h1>
 
 							<p className='mt-7 max-w-[510px] text-sm leading-8 text-[#b8aa9a]'>
-								Every design tells a story. Explore our creative world of
-								printing, advertising and visual ideas. Let's make your next
-								project stand out.
+								हर डिजाइन की अपनी एक कहानी होती है। हमारे द्वारा किए गए
+								प्रिंटिंग, विज्ञापन और क्रिएटिव डिजाइन के काम देखें। आपके अगले
+								प्रोजेक्ट को भी खास पहचान देते हैं।
 							</p>
 						</div>
 
 						<div className='border-l border-orange-500/30 pb-2 pl-6'>
 							<ImageIcon size={26} className='mb-5 text-orange-500' />
 							<p className='font-serif text-2xl leading-relaxed text-[#e9dfd2]'>
-								Creative ideas.
+								नए विचार।
 								<br />
-								<span className='italic text-orange-500'>Visible results.</span>
+								<span className='italic text-orange-500'>शानदार परिणाम।</span>
 							</p>
 							<p className='mt-3 text-[10px] tracking-wider text-[#817466]'>
 								YUVRAJ ADVERTISING & FLEX PRINTING
@@ -174,10 +124,10 @@ export default function OurWorkPage() {
 			<section className='relative z-10 px-5 pb-12'>
 				<div className='mx-auto grid max-w-[1100px] grid-cols-2 gap-3 sm:grid-cols-4'>
 					{[
-						['01', 'Flex Printing'],
-						['02', 'Banner Designs'],
-						['03', 'Shop Branding'],
-						['04', 'Creative Work'],
+						['01', 'फ्लेक्स प्रिंटिंग'],
+						['02', 'बैनर एवं पोस्टर'],
+						['03', 'शॉप ब्रांडिंग'],
+						['04', 'क्रिएटिव डिजाइन'],
 					].map(([number, label]) => (
 						<div
 							key={number}
@@ -197,21 +147,16 @@ export default function OurWorkPage() {
 				<div className='mx-auto max-w-[1100px]'>
 					<div className='mb-8 flex flex-wrap items-end justify-between gap-5'>
 						<div>
-							<div className='mb-4 flex items-center gap-2'>
-								<span className='h-px w-5 bg-orange-500' />
-								<span className='text-[10px] font-bold uppercase tracking-[3px] text-orange-500'>
-									SELECTED PROJECTS
-								</span>
-							</div>
+							<SectionLabel>हमारे चुनिंदा प्रोजेक्ट</SectionLabel>
 
 							<h2 className='font-serif text-3xl text-[#f5eee5] md:text-4xl'>
-								Explore Our{' '}
-								<span className='italic text-orange-500'>Work.</span>
+								हमारे काम की{' '}
+								<span className='italic text-orange-500'>एक झलक।</span>
 							</h2>
 						</div>
 
 						<p className='text-xs text-[#817466]'>
-							{filteredProjects.length} projects displayed
+							{filteredProjects.length} प्रोजेक्ट दिखाए जा रहे हैं
 						</p>
 					</div>
 
@@ -219,8 +164,10 @@ export default function OurWorkPage() {
 					<div className='mb-9 flex gap-2 overflow-x-auto pb-3'>
 						{categories.map((category) => (
 							<button
+								type='button'
 								key={category}
 								onClick={() => setActiveCategory(category)}
+								aria-pressed={activeCategory === category}
 								className={`shrink-0 rounded-full border px-5 py-3 text-[11px] font-semibold transition-all duration-300 ${
 									activeCategory === category
 										? 'border-orange-500 bg-orange-600 text-white shadow-[0_5px_20px_rgba(234,88,12,0.18)]'
@@ -232,7 +179,7 @@ export default function OurWorkPage() {
 						))}
 					</div>
 
-					{/* Image gallery */}
+					{/* Filtered image gallery */}
 					<div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
 						{filteredProjects.map((project) => (
 							<article
@@ -243,7 +190,7 @@ export default function OurWorkPage() {
 								<div className='relative h-[270px] overflow-hidden sm:h-[300px]'>
 									<img
 										src={project.image}
-										alt={project.title}
+										alt={project.alt || project.title}
 										loading='lazy'
 										className='h-full w-full object-cover opacity-75 transition duration-700 group-hover:scale-110 group-hover:opacity-100'
 									/>
@@ -255,7 +202,7 @@ export default function OurWorkPage() {
 									</div>
 
 									<div className='absolute bottom-0 left-0 right-0 p-5'>
-										<span className='mb-2 inline-block rounded-full border border-orange-500/30 bg-black/50 px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-orange-400 backdrop-blur'>
+										<span className='mb-2 inline-block rounded-full border border-orange-500/30 bg-black/50 px-3 py-1.5 text-[9px] font-bold tracking-wider text-orange-400 backdrop-blur'>
 											{project.category}
 										</span>
 
@@ -267,7 +214,7 @@ export default function OurWorkPage() {
 
 								<div className='flex items-center justify-between border-t border-white/[0.05] px-5 py-4'>
 									<span className='text-[10px] text-[#998b7b]'>
-										View project
+										प्रोजेक्ट देखें
 									</span>
 									<ArrowUpRight
 										size={16}
@@ -278,30 +225,29 @@ export default function OurWorkPage() {
 						))}
 					</div>
 
+					{/* Empty state */}
 					{filteredProjects.length === 0 && (
 						<div className='rounded-2xl border border-[#38271b] bg-[#120f0b] py-20 text-center'>
 							<ImageIcon className='mx-auto mb-4 text-orange-500' size={30} />
-							<p className='font-serif text-xl text-white'>No projects found</p>
+							<p className='font-serif text-xl text-white'>
+								इस श्रेणी में अभी कोई प्रोजेक्ट नहीं है।
+							</p>
 							<button
-								onClick={() => setActiveCategory('All Work')}
+								type='button'
+								onClick={() => setActiveCategory('सभी काम')}
 								className='mt-4 text-xs text-orange-500 hover:text-orange-400'
 							>
-								View all projects
+								सभी प्रोजेक्ट देखें
 							</button>
 						</div>
 					)}
-
-					<p className='mt-6 text-[10px] leading-6 text-[#75695d]'>
-						Gallery currently contains illustrative placeholder photographs.
-						Replace them with your actual completed projects before publishing.
-					</p>
 				</div>
 			</section>
 
 			{/* Project preview modal */}
 			{selectedProject && (
 				<div
-					className='fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md'
+					className='fixed inset-0 z-[10000] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md'
 					onClick={() => setSelectedProject(null)}
 					role='presentation'
 				>
@@ -310,8 +256,9 @@ export default function OurWorkPage() {
 						onClick={(e) => e.stopPropagation()}
 					>
 						<button
+							type='button'
 							onClick={() => setSelectedProject(null)}
-							aria-label='Close preview'
+							aria-label='प्रीव्यू बंद करें'
 							className='absolute right-4 top-4 z-10 rounded-full border border-white/20 bg-black/70 p-3 text-white hover:bg-orange-600'
 						>
 							<X size={19} />
@@ -319,12 +266,12 @@ export default function OurWorkPage() {
 
 						<img
 							src={selectedProject.image}
-							alt={selectedProject.title}
+							alt={selectedProject.alt || selectedProject.title}
 							className='max-h-[60vh] w-full object-cover'
 						/>
 
 						<div className='p-7'>
-							<span className='text-[10px] font-bold uppercase tracking-widest text-orange-500'>
+							<span className='text-[10px] font-bold tracking-widest text-orange-500'>
 								{selectedProject.category}
 							</span>
 
@@ -337,42 +284,18 @@ export default function OurWorkPage() {
 							</p>
 
 							<button
+								type='button'
 								onClick={openWhatsApp}
 								className='mt-6 inline-flex items-center gap-2 rounded-full bg-orange-600 px-6 py-3 text-xs font-bold text-white transition hover:bg-orange-500'
 							>
 								<MessageCircle size={16} />
-								Enquire About Similar Work
+								इसी तरह का काम करवाएं
 								<ArrowUpRight size={15} />
 							</button>
 						</div>
 					</div>
 				</div>
 			)}
-
-			{/* CTA */}
-			<section className='relative z-10 px-5 py-20'>
-				<div className='mx-auto max-w-[1100px] rounded-3xl border border-orange-500/20 bg-gradient-to-br from-[#21150d] to-[#100d09] px-7 py-16 text-center sm:px-12'>
-					<Sparkles className='mx-auto mb-6 text-orange-500' size={28} />
-
-					<h2 className='mx-auto max-w-[650px] font-serif text-4xl leading-tight text-[#f5eee5] md:text-5xl'>
-						Have Something
-						<span className='italic text-orange-500'> in Mind?</span>
-					</h2>
-
-					<p className='mx-auto mt-5 max-w-[450px] text-xs leading-7 text-[#aa9a89]'>
-						Let's turn your idea into something people notice. Tell us about
-						your next printing or advertising project.
-					</p>
-
-					<button
-						onClick={openWhatsApp}
-						className='mt-8 inline-flex items-center gap-3 rounded-full bg-orange-600 px-7 py-4 text-xs font-bold text-white transition hover:-translate-y-1 hover:bg-orange-500'
-					>
-						Start Your Project
-						<ArrowUpRight size={16} />
-					</button>
-				</div>
-			</section>
 		</main>
 	);
 }
